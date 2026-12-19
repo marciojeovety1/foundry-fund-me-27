@@ -31,7 +31,7 @@ contract FundMe {
     }
 
     function getVersion() public view returns (uint256) {
-        return s_priceFeed.version();//sepolia 0x694AA1769357215DE4FAC081bf1f309aDC325306
+        return s_priceFeed.version(); //sepolia 0x694AA1769357215DE4FAC081bf1f309aDC325306
     }
 
     modifier onlyOwner() {
@@ -40,16 +40,16 @@ contract FundMe {
         _;
     }
 
-    function cheaperWithdraw() public onlyOwner{
+    function cheaperWithdraw() public onlyOwner {
         uint256 fundersLength = s_funders.length;
-        for(uint256 funderIndex=0; funderIndex < fundersLength; funderIndex++){
+        for (uint256 funderIndex = 0; funderIndex < fundersLength; funderIndex++) {
             address funder = s_funders[funderIndex];
             s_addressToAmountFunded[funder] = 0;
         }
 
         s_funders = new address[](0);
         (bool callSuccess,) = payable(msg.sender).call{value: address(this).balance}("");
-        require(callSuccess, "Call failed"); 
+        require(callSuccess, "Call failed");
     }
 
     function withdraw() public onlyOwner {
@@ -89,20 +89,18 @@ contract FundMe {
         fund();
     }
 
-
     //View / Pure functions(Getters)
-    function getAddressToAmountFunded(address fundingAddress) external view returns(uint256){
+    function getAddressToAmountFunded(address fundingAddress) external view returns (uint256) {
         return s_addressToAmountFunded[fundingAddress];
     }
 
-    function getFunder(uint256 index) external view returns(address){
+    function getFunder(uint256 index) external view returns (address) {
         return s_funders[index];
     }
 
-    function getOwner() external view returns(address){
-        return  i_owner;
+    function getOwner() external view returns (address) {
+        return i_owner;
     }
-
 }
 
 // Concepts we didn't cover yet (will cover in later sections)
